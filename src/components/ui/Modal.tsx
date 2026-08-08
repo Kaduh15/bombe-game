@@ -1,0 +1,46 @@
+import type { ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+
+interface ModalProps {
+  open: boolean
+  title?: string
+  onClose: () => void
+  children: ReactNode
+}
+
+export function Modal({ open, title, onClose, children }: ModalProps) {
+  if (!open) return null
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-surface p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-4 flex items-center justify-between">
+          {title ? (
+            <h2 className="text-xl font-bold text-ink">{title}</h2>
+          ) : (
+            <span />
+          )}
+          <button
+            type="button"
+            aria-label="Fechar"
+            onClick={onClose}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-2 text-ink hover:bg-bg-light"
+          >
+            ✕
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>,
+    document.body,
+  )
+}
