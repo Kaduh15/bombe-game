@@ -24,13 +24,3 @@ export function calculateWordScore(timeElapsedMs: number): number {
   const raw = BASE_POINTS - timeElapsedSeconds * PENALTY_PER_SECOND
   return Math.max(MINIMUM_POINTS, Math.round(raw))
 }
-
-/**
- * Soma a pontuação de todas as palavras acertadas.
- */
-export function sumWordScores(timesElapsedMs: number[]): number {
-  return timesElapsedMs.reduce(
-    (sum, t) => sum + calculateWordScore(t),
-    0,
-  )
-}

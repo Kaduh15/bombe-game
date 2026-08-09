@@ -23,15 +23,6 @@ export function writeStorage<T>(key: string, value: T): void {
   }
 }
 
-/** Remove uma chave do localStorage. */
-export function removeStorage(key: string): void {
-  try {
-    localStorage.removeItem(PREFIX + key)
-  } catch {
-    // ignore
-  }
-}
-
 export function createId(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID()

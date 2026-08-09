@@ -7,7 +7,6 @@ interface GameStore {
   state: GameState
   dispatch: (event: GameEvent) => void
   startGame: (config: GameConfig, student: Student | null, words: Word[]) => void
-  resetToIdle: () => void
   goToSetup: () => void
 }
 
@@ -48,8 +47,6 @@ export const useGameStore = create<GameStore>()((set, get) => ({
       studentName: student?.name ?? null,
     })
   },
-
-  resetToIdle: () => set({ state: initialGameState() }),
 
   goToSetup: () => get().dispatch({ type: 'GO_TO_SETUP' }),
 }))

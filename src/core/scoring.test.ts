@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import {
   SCORING_CONFIG,
   calculateWordScore,
-  sumWordScores,
 } from './scoring'
 
 describe('calculateWordScore', () => {
@@ -32,16 +31,5 @@ describe('calculateWordScore', () => {
 
   it('arredonda para inteiro', () => {
     expect(Number.isInteger(calculateWordScore(3333))).toBe(true)
-  })
-})
-
-describe('sumWordScores', () => {
-  it('soma a pontuação de várias palavras', () => {
-    const total = sumWordScores([0, 5000, 10000])
-    expect(total).toBe(100 + 75 + 50)
-  })
-
-  it('retorna 0 para lista vazia', () => {
-    expect(sumWordScores([])).toBe(0)
   })
 })

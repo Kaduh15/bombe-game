@@ -14,7 +14,6 @@ interface WordState {
   renameList: (id: string, name: string) => void
   removeList: (id: string) => void
   getListWords: (listId: string) => Word[]
-  resolveListIds: (listId: string) => string[]
 }
 
 function load(): { words: Word[]; lists: WordList[] } {
@@ -144,10 +143,5 @@ export const useWordStore = create<WordState>()((set, get) => ({
     return list.wordIds
       .map((wid) => byId.get(wid))
       .filter((w): w is Word => w !== undefined)
-  },
-
-  resolveListIds: (listId) => {
-    const { lists } = get()
-    return lists.find((l) => l.id === listId)?.wordIds ?? []
   },
 }))

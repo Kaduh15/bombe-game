@@ -38,14 +38,3 @@ export interface Student {
   id: string
   name: string
 }
-
-export interface GameResult {
-  id: string
-  studentId: string | null
-  studentName: string | null
-  score: number
-  wordsCorrect: number
-  timeRemaining: number
-  words: string[]
-  date: string
-}

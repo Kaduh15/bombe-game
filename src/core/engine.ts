@@ -124,7 +124,7 @@ export function gameReducer(state: GameState, event: GameEvent): GameState {
       return beginPlaying(state, event.nowMs)
 
     case 'TICK':
-      if (state.phase !== 'PLAYING' && state.phase !== 'COUNTDOWN') return state
+      if (state.phase !== 'PLAYING') return state
       return reduceTime(state, event.deltaMs)
 
     case 'VALIDATE_WORD': {
