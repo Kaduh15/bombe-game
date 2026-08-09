@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 const INTERACTIVE_TAGS = new Set(['BUTTON', 'INPUT', 'SELECT', 'TEXTAREA'])
 
@@ -11,6 +11,9 @@ export function useValidateShortcut(
   active: boolean,
   onValidate: () => void,
 ): void {
+  const onValidateRef = useRef(onValidate)
+  onValidateRef.current = onValidate
+
   useEffect(() => {
     if (!active) return
 
@@ -20,10 +23,10 @@ export function useValidateShortcut(
       const target = e.target as HTMLElement | null
       if (target && INTERACTIVE_TAGS.has(target.tagName)) return
       e.preventDefault()
-      onValidate()
+      onValidateRef.current()
     }
 
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [active, onValidate])
+  }, [active])
 }
